@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Intern Assignment - Nubra</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border: #dee2e6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --owner-color: #9c27b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f7ff;
+            color: var(--dark);
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            background-size: 20px 20px;
+            z-index: 1;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .owner-badge {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            background: var(--owner-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            z-index: 3;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 -3px 5px rgba(0,0,0,0.1);
+        }
+
+        .content {
+            background: white;
+            border-radius: 0 8px 8px 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            min-height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--accent), transparent);
+            border-radius: 0 0 0 150px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .tab-content {
+            display: none;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background: var(--gray);
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: var(--success);
+        }
+
+        .btn-success:hover {
+            background: #3d8b40;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #d32f2f;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+        }
+
+        .table th, .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table th {
+            background: var(--light);
+            font-weight: 600;
+        }
+
+        .table tr:hover {
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(255, 152, 0, 0.1);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--danger);
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-label {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .wireframe-container {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            background: #f8f9fa;
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .wireframe-element {
+            position: absolute;
+            border: 1px solid var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+            cursor: move;
+            padding: 10px;
+            min-width: 80px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .wireframe-element:hover {
+            background: rgba(67, 97, 238, 0.2);
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .wireframe-element.selected {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(76, 201, 240, 0.3);
+        }
+
+        .wireframe-element .remove-btn {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 24px;
+            height: 24px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .wireframe-element:hover .remove-btn {
+            opacity: 1;
+        }
+
+        .toolbox {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            padding: 0.5rem 1rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .tool-btn:hover {
+            background: var(--light);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-btn i {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .feature-proposal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .feature-proposal {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-tabs {
+                width: 100%;
+                overflow-x: auto;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-left: 4px solid var(--success);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left-color: var(--danger);
+        }
+
+        .notification.warning {
+            border-left-color: var(--warning);
+        }
+
+        .notification i {
+            font-size: 1.5rem;
+        }
+
+        .notification.success i {
+            color: var(--success);
+        }
+
+        .notification.error i {
+            color: var(--danger);
+        }
+
+        .notification.warning i {
+            color: var(--warning);
+        }
+
+        .user-journey {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            padding: 1rem 0;
+        }
+
+        .journey-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 120px;
+            transition: transform 0.3s ease;
+        }
+
+        .journey-step:hover {
+            transform: scale(1.05);
+        }
+
+        .journey-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .journey-step:hover .journey-icon {
+            background: var(--secondary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .journey-text {
+            text-align: center;
+            font-size: 0.875rem;
+        }
+
+        .journey-arrow {
+            margin: 0 10px;
+            color: var(--gray);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        .competitor-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .competitor-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), transparent);
+            border-radius: 0 0 0 80px;
+            opacity: 0.2;
+        }
+
+        .competitor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .competitor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .competitor-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .competitor-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .star {
+            color: #ffc107;
+            transition: transform 0.2s ease;
+        }
+
+        .star:hover {
+            transform: scale(1.2);
+        }
+
+        .feature-list {
+            list-style-type: none;
+            margin-bottom: 1rem;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed var(--border);
+            display: flex;
+            align-items: center;
+            transition: all 0.2s ease;
+        }
+
+        .feature-list li:hover {
+            padding-left: 10px;
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li i {
+            color: var(--success);
+            margin-right: 10px;
+            transition: transform 0.2s ease;
+        }
+
+        .feature-list li:hover i {
+            transform: scale(1.2);
+        }
+
+        .feature-list li.missing i {
+            color: var(--danger);
+        }
+
+        .module-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .module-option {
+            padding: 0.75rem 1.25rem;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-option::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--primary);
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .module-option:hover::before {
+            width: 100%;
+        }
+
+        .module-option:hover {
+            border-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .suggestion-form {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .suggestion-form:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .suggestion-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .suggestion-item:hover {
+            background: rgba(67, 97, 238, 0.05);
+            padding-left: 15px;
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        .suggestion-text {
+            flex: 1;
+        }
+
+        .suggestion-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--border);
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></svg>');
+            background-size: 20px 20px;
+            z-index: 1;
+        }
+
+        footer p {
+            position: relative;
+            z-index: 2;
+        }
+
+        .owner-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .owner-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--owner-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .owner-name {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .loading-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* Dark mode toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .dark-mode-toggle:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background-color: #1a1a2e;
+            color: #eee;
+        }
+
+        body.dark-mode .content,
+        body.dark-mode .card,
+        body.dark-mode .competitor-card,
+        body.dark-mode .metric-card,
+        body.dark-mode .suggestion-form {
+            background: #16213e;
+            color: #eee;
+            border-color: #0f3460;
+        }
+
+        body.dark-mode input,
+        body.dark-mode textarea,
+        body.dark-mode select {
+            background: #0f3460;
+            color: #eee;
+            border-color: #16213e;
+        }
+
+        body.dark-mode .btn-secondary {
+            background: #0f3460;
+        }
+
+        body.dark-mode .module-option {
+            background: #0f3460;
+            color: #eee;
+            border-color: #16213e;
+        }
+
+        body.dark-mode .table th {
+            background: #0f3460;
+        }
+
+        body.dark-mode .table tr:hover {
+            background: rgba(76, 201, 240, 0.1);
+        }
+
+        body.dark-mode .wireframe-container {
+            background: #0f3460;
+            border-color: #16213e;
+        }
+
+        body.dark-mode .tool-btn {
+            background: #0f3460;
+            color: #eee;
+            border-color: #16213e;
+        }
+
+        body.dark-mode .journey-icon {
+            background: var(--secondary);
+        }
+
+        body.dark-mode .feature-list li {
+            border-color: #0f3460;
+        }
+
+        body.dark-mode .feature-list li:hover {
+            background: rgba(76, 201, 240, 0.1);
+        }
+
+        body.dark-mode .suggestion-item {
+            border-color: #0f3460;
+        }
+
+        body.dark-mode .suggestion-item:hover {
+            background: rgba(76, 201, 240, 0.1);
+        }
+
+        body.dark-mode .empty-state i {
+            color: #0f3460;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Product Intern Assignment</span>
+                </div>
+                <div class="nav-tabs">
+                    <button class="tab-btn active" onclick="showTab('account')">Account Setup</button>
+                    <button class="tab-btn" onclick="showTab('uiux')">UI/UX Suggestions</button>
+                    <button class="tab-btn" onclick="showTab('competitors')">Competitor Analysis</button>
+                    <button class="tab-btn" onclick="showTab('feature')">Feature Proposal</button>
+                    <button class="tab-btn" onclick="showTab('wireframe')">Wireframe Builder</button>
+                </div>
+            </div>
+            <div class="owner-badge">
+                <i class="fas fa-user"></i> Owner: Teja M
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <!-- Account Setup Tab -->
+            <div id="account" class="tab-content active">
+                <h1>Account Setup & Platform Exploration</h1>
+                <p>Document your experience creating a demat/sign-in account on Nubra's platform.</p>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Onboarding Experience</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="onboarding-steps">Steps Taken</label>
+                        <textarea id="onboarding-steps" placeholder="Describe the steps you took to create your account..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time-taken">Time Taken (minutes)</label>
+                        <input type="number" id="time-taken" placeholder="e.g. 12">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="friction-points">Friction Points</label>
+                        <textarea id="friction-points" placeholder="Describe any difficulties or pain points during the process..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Platform Exploration</h3>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="key-functionalities">Key Functionalities Observed</label>
+                        <textarea id="key-functionalities" placeholder="List the main features and tools you explored..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="impressions">Initial UI/UX Impressions</label>
+                        <textarea id="impressions" placeholder="Share your thoughts on the platform's design and user experience..."></textarea>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn" onclick="saveAccountData()">Save Findings</button>
+                        <button class="btn btn-secondary" onclick="resetAccountForm()">Reset</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- UI/UX Suggestions Tab -->
+            <div id="uiux" class="tab-content">
+                <h1>UI/UX Improvement Suggestions</h1>
+                <p>Select a module and propose improvements to enhance the user experience.</p>
+                
+                <div class="module-selector">
+                    <div class="module-option" onclick="selectModule('portfolio')">Portfolio Dashboard</div>
+                    <div class="module-option" onclick="selectModule('order')">Order Execution</div>
+                    <div class="module-option" onclick="selectModule('analysis')">Market Analysis</div>
+                    <div class="module-option" onclick="selectModule('settings')">Account Settings</div>
+                </div>
+                
+                <div id="selected-module" class="card" style="display:none;">
+                    <div class="card-header">
+                        <h3 class="card-title" id="module-title">Module: Portfolio Dashboard</h3>
+                    </div>
+                    
+                    <div class="suggestion-form">
+                        <h4>Add New Suggestion</h4>
+                        <div class="form-group">
+                            <label for="pain-point">Pain Point</label>
+                            <input type="text" id="pain-point" placeholder="e.g. Cluttered layout">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="solution">Proposed Solution</label>
+                            <textarea id="solution" placeholder="Describe your solution..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="rationale">Rationale</label>
+                            <textarea id="rationale" placeholder="Explain why this would improve the experience..."></textarea>
+                        </div>
+                        
+                        <button class="btn btn-sm" onclick="addSuggestion()">Add Suggestion</button>
+                    </div>
+                    
+                    <h4>Suggestions</h4>
+                    <div id="suggestions-list">
+                        <div class="empty-state">
+                            <i class="fas fa-lightbulb"></i>
+                            <p>No suggestions yet. Add your first improvement idea!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Competitor Analysis Tab -->
+            <div id="competitors" class="tab-content">
+                <h1>Competitor Analysis: Backtesting & Algo-Trading Platforms</h1>
+                <p>Analyze key competitors in the algorithmic trading space.</p>
+                
+                <div class="metrics">
+                    <div class="metric-card">
+                        <div class="metric-value">3</div>
+                        <div class="metric-label">Competitors Analyzed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">5</div>
+                        <div class="metric-label">Evaluation Criteria</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">12</div>
+                        <div class="metric-label">Features Compared</div>
+                    </div>
+                </div>
+                
+                <div class="competitor-card">
+                    <div class="competitor-header">
+                        <div class="competitor-name">QuantConnect</div>
+                        <div class="competitor-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="far fa-star"></i>
+                            <span>4.0/5</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Multi-asset backtesting (Python/C#)</li>
+                        <li><i class="fas fa-check-circle"></i> Cloud-based, live trading</li>
+                        <li><i class="fas fa-check-circle"></i> Extensive asset coverage</li>
+                        <li><i class="fas fa-times-circle missing"></i> Steep learning curve</li>
+                        <li><i class="fas fa-times-circle missing"></i> Limited free tier</li>
+                    </ul>
+                </div>
+                
+                <div class="competitor-card">
+                    <div class="competitor-header">
+                        <div class="competitor-name">MetaTrader</div>
+                        <div class="competitor-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star-half-alt star"></i>
+                            <i class="far fa-star"></i>
+                            <span>3.5/5</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Strategy Tester</li>
+                        <li><i class="fas fa-check-circle"></i> EA (Expert Advisor) support</li>
+                        <li><i class="fas fa-check-circle"></i> Large community</li>
+                        <li><i class="fas fa-times-circle missing"></i> Outdated UI</li>
+                        <li><i class="fas fa-times-circle missing"></i> Limited to forex/CFDs</li>
+                    </ul>
+                </div>
+                
+                <div class="competitor-card">
+                    <div class="competitor-header">
+                        <div class="competitor-name">TradingView</div>
+                        <div class="competitor-rating">
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star star"></i>
+                            <i class="fas fa-star-half-alt star"></i>
+                            <span>4.5/5</span>
+                        </div>
+                    </div>
+                    
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check-circle"></i> Pine Script backtesting</li>
+                        <li><i class="fas fa-check-circle"></i> Webhook alerts to brokers</li>
+                        <li><i class="fas fa-check-circle"></i> Best-in-class visualization</li>
+                        <li><i class="fas fa-check-circle"></i> Intuitive charts</li>
+                        <li><i class="fas fa-times-circle missing"></i> No direct algo deployment</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Key Insights</h3>
+                    <ul>
+                        <li>Most platforms lack user-friendly interfaces for beginners</li>
+                        <li>There's an opportunity to simplify the transition from manual to automated trading</li>
+                        <li>Visualization tools are a strong differentiator</li>
+                        <li>Integration with brokerages is a common pain point</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Feature Proposal Tab -->
+            <div id="feature" class="tab-content">
+                <h1>Feature Proposal: Manual → Algo Trading Transition</h1>
+                <p>Propose a feature to help manual traders transition to algorithmic trading.</p>
+                
+                <div class="feature-proposal">
+                    <div>
+                        <div class="card">
+                            <h3>Feature Details</h3>
+                            
+                            <div class="form-group">
+                                <label for="feature-name">Feature Name</label>
+                                <input type="text" id="feature-name" placeholder="e.g. Strategy Automator">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="feature-goal">Goal</label>
+                                <textarea id="feature-goal" placeholder="What does this feature aim to achieve?"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="problem-statement">Problem Statement</label>
+                                <textarea id="problem-statement" placeholder="What problem does this solve for manual traders?"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="key-benefits">Key Benefits</label>
+                                <textarea id="key-benefits" placeholder="List the main benefits of this feature..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="success-metrics">Success Metrics</label>
+                                <textarea id="success-metrics" placeholder="How will you measure the success of this feature?"></textarea>
+                            </div>
+                            
+                            <button class="btn" onclick="saveFeatureProposal()">Save Proposal</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="card">
+                            <h3>User Journey</h3>
+                            <p>Map out the user's journey when using this feature:</p>
+                            
+                            <div class="user-journey">
+                                <div class="journey-step">
+                                    <div class="journey-icon"><i class="fas fa-clipboard-list"></i></div>
+                                    <div class="journey-text">Select Strategy Template</div>
+                                </div>
+                                <div class="journey-arrow"><i class="fas fa-arrow-right"></i></div>
+                                <div class="journey-step">
+                                    <div class="journey-icon"><i class="fas fa-sliders-h"></i></div>
+                                    <div class="journey-text">Customize Rules</div>
+                                </div>
+                                <div class="journey-arrow"><i class="fas fa-arrow-right"></i></div>
+                                <div class="journey-step">
+                                    <div class="journey-icon"><i class="fas fa-history"></i></div>
+                                    <div class="journey-text">Backtest</div>
+                                </div>
+                                <div class="journey-arrow"><i class="fas fa-arrow-right"></i></div>
+                                <div class="journey-step">
+                                    <div class="journey-icon"><i class="fas fa-play"></i></div>
+                                    <div class="journey-text">Deploy</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="journey-details">Journey Details</label>
+                                <textarea id="journey-details" placeholder="Provide more details about each step in the journey..."></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <h3>Wireframe Preview</h3>
+                            <p>Create a wireframe for your proposed feature:</p>
+                            <div class="wireframe-container" id="feature-wireframe">
+                                <div class="empty-state">
+                                    <i class="fas fa-drafting-compass"></i>
+                                    <p>No wireframe yet. Go to the Wireframe Builder tab to create one.</p>
+                                </div>
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-secondary" onclick="showTab('wireframe')">Go to Builder</button>
+                                <button class="btn btn-success" onclick="loadFeatureWireframe()">Load Wireframe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wireframe Builder Tab -->
+            <div id="wireframe" class="tab-content">
+                <h1>Wireframe Builder</h1>
+                <p>Create a wireframe for your proposed feature using drag-and-drop elements.</p>
+                
+                <div class="card">
+                    <h3>Toolbox</h3>
+                    <div class="toolbox">
+                        <div class="tool-btn" onclick="addElement('button')">
+                            <i class="fas fa-square"></i> Button
+                        </div>
+                        <div class="tool-btn" onclick="addElement('input')">
+                            <i class="fas fa-keyboard"></i> Input
+                        </div>
+                        <div class="tool-btn" onclick="addElement('text')">
+                            <i class="fas fa-font"></i> Text
+                        </div>
+                        <div class="tool-btn" onclick="addElement('card')">
+                            <i class="fas fa-id-card"></i> Card
+                        </div>
+                        <div class="tool-btn" onclick="addElement('chart')">
+                            <i class="fas fa-chart-bar"></i> Chart
+                        </div>
+                        <div class="tool-btn" onclick="addElement('table')">
+                            <i class="fas fa-table"></i> Table
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-danger" onclick="clearWireframe()">Clear All</button>
+                        <button class="btn btn-secondary" onclick="saveWireframe()">Save Wireframe</button>
+                        <button class="btn" onclick="exportWireframe()">Export as Image</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Canvas</h3>
+                    <div class="wireframe-container" id="wireframe-canvas">
+                        <div class="empty-state">
+                            <i class="fas fa-mouse-pointer"></i>
+                            <p>Drag elements from the toolbox onto the canvas to start building your wireframe.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Product Intern Assignment. All rights reserved.</p>
+            <div class="owner-info">
+                <div class="owner-avatar">TM</div>
+                <span>Created by <span class="owner-name">Teja M</span></span>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-message"></span>
+    </div>
+
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p>Saving your data...</p>
+        </div>
+    </div>
+
+    <button class="dark-mode-toggle" id="dark-mode-toggle" onclick="toggleDarkMode()">
+        <i class="fas fa-moon"></i>
+    </button>
+    
+    <script>
+        // Tab Navigation
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to the clicked button
+            event.target.classList.add('active');
+        }
+        
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const messageElement = document.getElementById('notification-message');
+            const iconElement = notification.querySelector('i');
+            
+            // Reset notification classes
+            notification.className = 'notification';
+            
+            // Set appropriate icon and class based on type
+            if (type === 'error') {
+                notification.classList.add('error');
+                iconElement.className = 'fas fa-exclamation-circle';
+            } else if (type === 'warning') {
+                notification.classList.add('warning');
+                iconElement.className = 'fas fa-exclamation-triangle';
+            } else {
+                iconElement.className = 'fas fa-check-circle';
+            }
+            
+            messageElement.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Loading overlay
+        function showLoading() {
+            document.getElementById('loading-overlay').style.display = 'flex';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+        
+        // Dark mode toggle
+        function toggleDarkMode() {
+            const body = document.body;
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const icon = darkModeToggle.querySelector('i');
+            
+            body.classList.toggle('dark-mode');
+            
+            if (body.classList.contains('dark-mode')) {
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+        
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('dark-mode-toggle').querySelector('i').className = 'fas fa-sun';
+        }
+        
+        // Account Setup Functions
+        function saveAccountData() {
+            const steps = document.getElementById('onboarding-steps').value;
+            const time = document.getElementById('time-taken').value;
+            const friction = document.getElementById('friction-points').value;
+            const functionalities = document.getElementById('key-functionalities').value;
+            const impressions = document.getElementById('impressions').value;
+            
+            if (!steps || !time || !friction || !functionalities || !impressions) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            showLoading();
+            
+            // Simulate saving delay
+            setTimeout(() => {
+                // Save to localStorage
+                localStorage.setItem('accountData', JSON.stringify({
+                    steps,
+                    time,
+                    friction,
+                    functionalities,
+                    impressions
+                }));
+                
+                hideLoading();
+                showNotification('Account data saved successfully!');
+            }, 1500);
+        }
+        
+        function resetAccountForm() {
+            document.getElementById('onboarding-steps').value = '';
+            document.getElementById('time-taken').value = '';
+            document.getElementById('friction-points').value = '';
+            document.getElementById('key-functionalities').value = '';
+            document.getElementById('impressions').value = '';
+            
+            showNotification('Form reset successfully', 'warning');
+        }
+        
+        // UI/UX Suggestions Functions
+        let selectedModule = '';
+        let suggestions = [];
+        
+        function selectModule(module) {
+            selectedModule = module;
+            
+            // Update UI
+            const moduleOptions = document.querySelectorAll('.module-option');
+            moduleOptions.forEach(option => {
+                option.classList.remove('selected');
+            });
+            event.target.classList.add('selected');
+            
+            // Show module card
+            document.getElementById('selected-module').style.display = 'block';
+            document.getElementById('module-title').textContent = `Module: ${module.charAt(0).toUpperCase() + module.slice(1)}`;
+            
+            // Load existing suggestions for this module
+            loadSuggestions(module);
+        }
+        
+        function addSuggestion() {
+            const painPoint = document.getElementById('pain-point').value;
+            const solution = document.getElementById('solution').value;
+            const rationale = document.getElementById('rationale').value;
+            
+            if (!painPoint || !solution || !rationale) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            const newSuggestion = {
+                id: Date.now(),
+                module: selectedModule,
+                painPoint,
+                solution,
+                rationale
+            };
+            
+            suggestions.push(newSuggestion);
+            
+            // Clear form
+            document.getElementById('pain-point').value = '';
+            document.getElementById('solution').value = '';
+            document.getElementById('rationale').value = '';
+            
+            // Update UI
+            renderSuggestions();
+            showNotification('Suggestion added successfully!');
+        }
+        
+        function renderSuggestions() {
+            const suggestionsList = document.getElementById('suggestions-list');
+            const moduleSuggestions = suggestions.filter(s => s.module === selectedModule);
+            
+            if (moduleSuggestions.length === 0) {
+                suggestionsList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>No suggestions yet. Add your first improvement idea!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            suggestionsList.innerHTML = moduleSuggestions.map(suggestion => `
+                <div class="suggestion-item">
+                    <div class="suggestion-text">
+                        <strong>Pain Point:</strong> ${suggestion.painPoint}<br>
+                        <strong>Solution:</strong> ${suggestion.solution}<br>
+                        <strong>Rationale:</strong> ${suggestion.rationale}
+                    </div>
+                    <div class="suggestion-actions">
+                        <button class="btn btn-sm btn-danger" onclick="deleteSuggestion(${suggestion.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function loadSuggestions(module) {
+            // In a real app, this would fetch from a database
+            // For demo, we'll use localStorage
+            const savedSuggestions = localStorage.getItem('suggestions');
+            if (savedSuggestions) {
+                suggestions = JSON.parse(savedSuggestions);
+            }
+            
+            renderSuggestions();
+        }
+        
+        function deleteSuggestion(id) {
+            suggestions = suggestions.filter(s => s.id !== id);
+            localStorage.setItem('suggestions', JSON.stringify(suggestions));
+            renderSuggestions();
+            showNotification('Suggestion deleted', 'warning');
+        }
+        
+        // Feature Proposal Functions
+        function saveFeatureProposal() {
+            const name = document.getElementById('feature-name').value;
+            const goal = document.getElementById('feature-goal').value;
+            const problem = document.getElementById('problem-statement').value;
+            const benefits = document.getElementById('key-benefits').value;
+            const metrics = document.getElementById('success-metrics').value;
+            
+            if (!name || !goal || !problem || !benefits || !metrics) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            showLoading();
+            
+            // Simulate saving delay
+            setTimeout(() => {
+                // Save to localStorage
+                localStorage.setItem('featureProposal', JSON.stringify({
+                    name,
+                    goal,
+                    problem,
+                    benefits,
+                    metrics
+                }));
+                
+                hideLoading();
+                showNotification('Feature proposal saved successfully!');
+            }, 1500);
+        }
+        
+        function loadFeatureWireframe() {
+            const savedWireframe = localStorage.getItem('featureWireframe');
+            if (!savedWireframe) {
+                showNotification('No saved wireframe found', 'warning');
+                return;
+            }
+            
+            const wireframeContainer = document.getElementById('feature-wireframe');
+            wireframeContainer.innerHTML = savedWireframe;
+            showNotification('Wireframe loaded successfully!');
+        }
+        
+        // Wireframe Builder Functions
+        let elementCounter = 0;
+        let selectedElement = null;
+        let isDragging = false;
+        let currentX;
+        let currentY;
+        let initialX;
+        let initialY;
+        let xOffset = 0;
+        let yOffset = 0;
+        
+        function addElement(type) {
+            const canvas = document.getElementById('wireframe-canvas');
+            
+            // Remove empty state if it exists
+            const emptyState = canvas.querySelector('.empty-state');
+            if (emptyState) {
+                emptyState.remove();
+            }
+            
+            // Create new element
+            const element = document.createElement('div');
+            element.className = 'wireframe-element';
+            element.id = `element-${elementCounter++}`;
+            element.style.left = '50px';
+            element.style.top = '50px';
+            
+            // Add content based on type
+            switch(type) {
+                case 'button':
+                    element.innerHTML = 'Button <button class="remove-btn" onclick="removeElement(this)"><i class="fas fa-times"></i></button>';
+                    element.style.width = '100px';
+                    element.style.height = '40px';
+                    element.style.borderRadius = '4px';
+                    element.style.background = 'rgba(67, 97, 238, 0.2)';
+                    break;
+                case 'input':
+                    element.innerHTML = 'Input Field <button class="remove-btn" onclick="removeElement(this)"><i class="fas fa-times"></i></button>';
+                    element.style.width = '200px';
+                    element.style.height = '40px';
+                    element.style.borderRadius = '4px';
+                    element.style.background = 'white';
+                    break;
+                case 'text':
+                    element.innerHTML = 'Text Element <button class="remove-btn" onclick="removeElement(this)"><i class="fas fa-times"></i></button>';
+                    element.style.width = '150px';
+                    element.style.height = '30px';
+                    element.style.background = 'transparent';
+                    element.style.border = 'none';
+                    break;
+                case 'card':
+                    element.innerHTML = 'Card Content <button class="remove-btn" onclick="removeElement(this)"><i class="fas fa-times"></i></button>';
+                    element.style.width = '250px';
+                    element.style.height = '150px';
+                    element.style.borderRadius = '8px';
+                    element.style.background = 'white';
+                    break;
+                case 'chart':
+                    element.innerHTML = 'Chart <button class="remove-btn" onclick="removeElement(this)"><i class="fas fa-times"></i></button>';
+                    element.style.width = '300px';
+                    element.style.height = '200px';
+                    element.style.borderRadius = '4px';
+                    element.style.background = 'rgba(67, 97, 238, 0.1)';
+                    break;
+                case 'table':
+                    element.innerHTML = 'Table <button class="remove-btn" onclick="removeElement(this)"><i class="fas fa-times"></i></button>';
+                    element.style.width = '300px';
+                    element.style.height = '150px';
+                    element.style.borderRadius = '4px';
+                    element.style.background = 'white';
+                    break;
+            }
+            
+            // Add event listeners for dragging
+            element.addEventListener('mousedown', dragStart);
+            element.addEventListener('mouseup', dragEnd);
+            element.addEventListener('mousemove', drag);
+            
+            canvas.appendChild(element);
+            showNotification(`${type.charAt(0).toUpperCase() + type.slice(1)} added to canvas`);
+        }
+        
+        function removeElement(btn) {
+            const element = btn.parentElement;
+            element.remove();
+            showNotification('Element removed', 'warning');
+        }
+        
+        function dragStart(e) {
+            if (e.target.classList.contains('remove-btn')) return;
+            
+            initialX = e.clientX - xOffset;
+            initialY = e.clientY - yOffset;
+            
+            if (e.target === selectedElement) {
+                isDragging = true;
+            }
+            
+            // Select element
+            if (selectedElement) {
+                selectedElement.classList.remove('selected');
+            }
+            selectedElement = e.currentTarget;
+            selectedElement.classList.add('selected');
+        }
+        
+        function dragEnd(e) {
+            initialX = currentX;
+            initialY = currentY;
+            isDragging = false;
+        }
+        
+        function drag(e) {
+            if (isDragging) {
+                e.preventDefault();
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+                xOffset = currentX;
+                yOffset = currentY;
+                
+                selectedElement.style.transform = `translate(${currentX}px, ${currentY}px)`;
+            }
+        }
+        
+        function clearWireframe() {
+            const canvas = document.getElementById('wireframe-canvas');
+            canvas.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-mouse-pointer"></i>
+                    <p>Drag elements from the toolbox onto the canvas to start building your wireframe.</p>
+                </div>
+            `;
+            showNotification('Canvas cleared', 'warning');
+        }
+        
+        function saveWireframe() {
+            const canvas = document.getElementById('wireframe-canvas');
+            const wireframeHTML = canvas.innerHTML;
+            
+            localStorage.setItem('featureWireframe', wireframeHTML);
+            showNotification('Wireframe saved successfully!');
+        }
+        
+        function exportWireframe() {
+            // In a real application, this would use html2canvas or similar library
+            // For demo, we'll just show a notification
+            showNotification('Export functionality would be implemented in a real application', 'warning');
+        }
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved data if available
+            const savedAccountData = localStorage.getItem('accountData');
+            if (savedAccountData) {
+                const data = JSON.parse(savedAccountData);
+                document.getElementById('onboarding-steps').value = data.steps;
+                document.getElementById('time-taken').value = data.time;
+                document.getElementById('friction-points').value = data.friction;
+                document.getElementById('key-functionalities').value = data.functionalities;
+                document.getElementById('impressions').value = data.impressions;
+            }
+            
+            const savedFeatureProposal = localStorage.getItem('featureProposal');
+            if (savedFeatureProposal) {
+                const data = JSON.parse(savedFeatureProposal);
+                document.getElementById('feature-name').value = data.name;
+                document.getElementById('feature-goal').value = data.goal;
+                document.getElementById('problem-statement').value = data.problem;
+                document.getElementById('key-benefits').value = data.benefits;
+                document.getElementById('success-metrics').value = data.metrics;
+            }
+            
+            // Add ripple effect to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.width = ripple.style.height = size + 'px';
+                    ripple.style.left = x + 'px';
+                    ripple.style.top = y + 'px';
+                    ripple.classList.add('ripple');
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
